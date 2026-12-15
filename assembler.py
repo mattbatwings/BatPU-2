@@ -1,13 +1,17 @@
 import sys
 
+def strip_comments(line):
+    for symbol in ['/', ';', '#']:
+        line = line.split(symbol, 1)[0]
+    return line.strip()
+
 def assemble(assembly_filename, mc_filename):
     assembly_file = open(assembly_filename, 'r')
     machine_code_file = open(mc_filename, 'w')
     lines = (line.strip() for line in assembly_file)
 
     # Remove comments and blanklines
-    for comment_symbol in ['/', ';', '#']:
-        lines = [line.split(comment_symbol)[0] for line in lines]
+    lines = [clean_line for line in lines if (clean_line := strip_comments(line))]
     lines = [line for line in lines if line.strip()]
 
     # Populate symbol table
